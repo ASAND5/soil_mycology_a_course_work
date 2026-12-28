@@ -1,5 +1,5 @@
 /* ========== 1. Settings ========== */
-const YT_ID = ''; // paste your YouTube video ID here
+const YT_ID = 'https://youtu.be/fjWBEOILA0I'; // paste your YouTube video ID here
 
 /* ========== 2. Data: Table 2, as [zone, Low, Very Low] ========== */
 const ZONES = [
@@ -118,47 +118,248 @@ function setupTables() {
   };
 }
 
-/* ========== 7. AM / ECM root diagram ========== */
-function drawRoot(mode) {
-  const circle = (x, y, r, fill) =>
-    `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#4F7D4A" stroke-width="2"/>`;
-  let svg = '<circle cx="200" cy="150" r="115" fill="#EEF6EA"/>';
+/* ========== 7. AM / ECM root diagram (redesigned) ========== */
+function drawRoot(mode = 'am') {
+  const host = document.querySelector('#root');
+  if (!host) return;
 
-  // Two rings of root cells and the central cylinder
-  for (const [radius, count] of [[88, 14], [52, 9]]) {
-    for (let k = 0; k < count; k++) {
-      const a = k / count * 2 * Math.PI;
-      svg += circle(200 + radius * Math.cos(a), 150 + radius * Math.sin(a), 17, '#cfe3b0');
+  const CX = 210;
+  const CY = 165;
+  const TAU = Math.PI * 2;
+  const safeOutline = (d) =>
+    typeof outlined === 'function'
+      ? outlined(d)
+      : `<path d="${d}" fill="none" stroke="#183629" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+  const pt = (r, angle, cx = CX, cy = CY) => [
+    cx + r * Math.cos(angle),
+    cy + r * Math.sin(angle),
+  ];
+
+  // Deterministic pseudo-random helper so SVG stays crisp across re-renders
+  const seeded = (seed) => {
+    const x = Math.sin(seed * 91.3458) * 47453.5453;
+    return x - Math.floor(x);
+  };
+
+  // Recursive tree-like arbuscule generator (replaces 6 straight lines)
+  const buildArbuscule = (x, y, angle, len, depth, maxDepth = 4) => {
+    if (depth > maxDepth || len < 2.2) return '';
+    const nx = x + len * Math.cos(angle);
+    const ny = y + len * Math.sin(angle);
+    const spread = 0.52 - depth * 0.06;
+    const w = Math.max(0.7, 2.4 - depth * 0.45);
+    let seg = `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#2B6CB0" stroke-width="${w.toFixed(2)}" stroke-linecap="round"/>`;
+    seg += buildArbuscule(nx, ny, angle - spread, len * 0.68, depth + 1, maxDepth);
+    seg += buildArbuscule(nx, ny, angle + spread, len * 0.68, depth + 1, maxDepth);
+    return seg;
+  };
+
+  const defs = `
+    <defs>
+      <radialGradient id="haloGrad" cx="50%" cy="50%" r="55%">
+        <stop offset="0%" stop-color="#DCEFD9" stop-opacity="0.9"/>
+        <stop offset="72%" stop-color="#EEF6EA" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#2B6CB0" stop-opacity="0.08"/>
+      </radialGradient>
+      <radialGradient id="steleGrad" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="75%" stop-color="#E7F1E5"/>
+        <stop offset="100%" stop-color="#BDD7B8"/>
+      </radialGradient>
+      <linearGradient id="mantleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#C88A4B"/>
+        <stop offset="55%" stop-color="#9A5B2B"/>
+        <stop offset="100%" stop-color="#5E3518"/>
+      </linearGradient>
+      <clipPath id="rootClip">
+        <circle cx="${CX}" cy="${CY}" r="114"/>
+      </clipPath>
+    </defs>
+  `;
+
+  // Swiss hairline frame & mycorrhizosphere halo
+  let svg = `
+    ${defs}
+    <rect x="8" y="8" width="584" height="324" rx="4" fill="#FFFFFF" stroke="#D5E2D4" stroke-width="1"/>
+    <line x1="428" y1="8" x2="428" y2="332" stroke="#DCE7DB" stroke-width="1"/>
+    <circle cx="${CX}" cy="${CY}" r="${mode === 'am' ? 146 : 134}" fill="url(#haloGrad)"/>
+  `;
+
+  // Extraradical hyphae & exudate cues (stronger in AM rhizosphere)
+  let hyphaePaths = '';
+  let accents = '';
+  const outerCount = 14;
+
+  for (let k = 0; k < outerCount; k++) {
+    const a = ((k + 0.5) / outerCount) * TAU;
+    const [x0, y0] = pt(114, a);
+    const [xm, ym] = pt(136, a + 0.09);
+    const [x1, y1] = pt(mode === 'am' ? 156 : 144, a - 0.07);
+    hyphaePaths += `M${x0.toFixed(1)} ${y0.toFixed(1)}Q${xm.toFixed(1)} ${ym.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+
+    if (mode === 'am' && k % 3 === 0) {
+      const [sx, sy] = pt(158, a - 0.07);
+      accents += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4.5" fill="#C97A2B" stroke="#183629" stroke-width="1.2"/>`;
+      for (let e = 0; e < 4; e++) {
+        const [ex, ey] = pt(138 + e * 5, a + 0.16 + e * 0.03);
+        accents += `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="1.4" fill="#2B6CB0" opacity="0.7"/>`;
+      }
     }
   }
-  svg += circle(200, 150, 27, '#fff');
 
-  // Fungal hyphae
-  let d = '';
-  for (let k = 0; k < 14; k++) {
-    const a = (k + 0.5) / 14 * 2 * Math.PI;
-    const at = (r, turn = 0) => `${200 + r * Math.cos(a + turn)} ${150 + r * Math.sin(a + turn)}`;
+  // Cortex cells (outer & inner rings) + vascular stele
+  const rings = [
+    { radius: 88, count: 14, rCell: 16.5, fill: '#D5E8C2' },
+    { radius: 54, count: 9, rCell: 15.5, fill: '#B8D6A4' },
+  ];
 
-    if (mode === 'ecm') {
-      d += `M${at(115)}L${at(70)}M${at(112)}Q${at(135, 0.15)} ${at(148, 0.05)}`;
-    } else if (k % 2 === 0) {
-      const x = 200 + 88 * Math.cos(k / 14 * 2 * Math.PI);
-      const y = 150 + 88 * Math.sin(k / 14 * 2 * Math.PI);
-      d += `M${at(145, 0.2)}Q${at(120)} ${x} ${y}`;
-      for (let j = 0; j < 6; j++) d += `M${x} ${y}l${11 * Math.cos(j)} ${11 * Math.sin(j)}`; // arbuscule
+  let cellsMarkup = '';
+  const cellCoords = [];
+
+  for (const ring of rings) {
+    for (let k = 0; k < ring.count; k++) {
+      const a = (k / ring.count) * TAU;
+      const [x, y] = pt(ring.radius, a);
+      cellCoords.push({ x, y, a, radius: ring.radius, rCell: ring.rCell });
+      cellsMarkup += `
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${ring.rCell}"
+          fill="${ring.fill}" stroke="#3F6E43" stroke-width="1.6"/>
+      `;
     }
   }
-  if (mode === 'ecm') d += 'M200 35a115 115 0 1 1-.1 0M200 45a105 105 0 1 1-.1 0'; // mantle
 
-  $('#root').innerHTML = svg + outlined(d);
-  $('#rt').textContent = mode === 'am'
-    ? 'AM: hyphae enter cortical cells and branch into tree-like arbuscules.'
-    : 'ECM: a thick mantle wraps the root and the Hartig net grows between the cells.';
-  $$('[data-m]').forEach(button => button.ariaPressed = button.dataset.m === mode);
+  let symbiontMarkup = '';
+
+  if (mode === 'am') {
+    // AM: hyphopodia, intracellular arbuscules, and lipid-rich vesicles
+    for (let k = 0; k < 14; k += 2) {
+      const a = (k / 14) * TAU;
+      const [hx, hy] = pt(114, a);
+      const [ox, oy] = pt(88, a);
+      const [ix, iy] = pt(54, a);
+
+      symbiontMarkup += `
+        <ellipse cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" rx="6" ry="3.5"
+          transform="rotate(${((a * 180) / Math.PI).toFixed(1)} ${hx.toFixed(1)} ${hy.toFixed(1)})"
+          fill="#9A5B2B" stroke="#183629" stroke-width="1.1"/>
+        <path d="M${hx.toFixed(1)} ${hy.toFixed(1)} Q${((hx + ox) / 2 + 6).toFixed(1)} ${((hy + oy) / 2 - 5).toFixed(1)} ${ox.toFixed(1)} ${oy.toFixed(1)}"
+          fill="none" stroke="#2B6CB0" stroke-width="2.1" stroke-linecap="round"/>
+      `;
+      symbiontMarkup += buildArbuscule(ox, oy, a + Math.PI, 10.5, 1, 4);
+
+      if (k % 4 === 0) {
+        symbiontMarkup += `
+          <ellipse cx="${ix.toFixed(1)}" cy="${iy.toFixed(1)}" rx="5.2" ry="3.6"
+            transform="rotate(${(((a + 0.4) * 180) / Math.PI).toFixed(1)} ${ix.toFixed(1)} ${iy.toFixed(1)})"
+            fill="#E39B38" fill-opacity="0.88" stroke="#183629" stroke-width="1.1"/>
+        `;
+      }
+    }
+  } else {
+    // ECM: woven mantle sheath + intercellular Hartig net between cortical cells
+    let mantleWeave = '';
+    for (let strand = 0; strand < 3; strand++) {
+      const baseR = 111 + strand * 5.5;
+      let dStrand = '';
+      for (let s = 0; s <= 48; s++) {
+        const a = (s / 48) * TAU;
+        const wave = Math.sin(a * 14 + strand * 2.1) * 3.2;
+        const [mx, my] = pt(baseR + wave, a);
+        dStrand += `${s === 0 ? 'M' : 'L'}${mx.toFixed(1)} ${my.toFixed(1)}`;
+      }
+      mantleWeave += `
+        <path d="${dStrand}Z" fill="none" stroke="url(#mantleGrad)"
+          stroke-width="${3.4 - strand * 0.5}" stroke-opacity="${0.92 - strand * 0.14}"/>
+      `;
+    }
+
+    // Hartig net webs running around (not through) outer cortex cells
+    let hartigD = '';
+    const outerCells = cellCoords.slice(0, 14);
+    for (let i = 0; i < outerCells.length; i++) {
+      const c1 = outerCells[i];
+      const c2 = outerCells[(i + 1) % outerCells.length];
+      const midAngle = (c1.a + c2.a) / 2 + (i === outerCells.length - 1 ? Math.PI : 0);
+      const [rx, ry] = pt(106, midAngle);
+      const [ix, iy] = pt(71, midAngle);
+      hartigD += `M${rx.toFixed(1)} ${ry.toFixed(1)}L${ix.toFixed(1)} ${iy.toFixed(1)}`;
+      hartigD += `M${((c1.x + c2.x) / 2).toFixed(1)} ${((c1.y + c2.y) / 2).toFixed(1)}L${ix.toFixed(1)} ${iy.toFixed(1)}`;
+    }
+
+    symbiontMarkup += `
+      <path d="${hartigD}" fill="none" stroke="#9A5B2B" stroke-width="2.2" stroke-linecap="round"/>
+      ${mantleWeave}
+    `;
+  }
+
+  // Central stele (xylem/phloem core)
+  const stele = `
+    <circle cx="${CX}" cy="${CY}" r="28" fill="url(#steleGrad)" stroke="#234734" stroke-width="2"/>
+    <circle cx="${CX}" cy="${CY}" r="11" fill="#DCEBD8" stroke="#4F7D4A" stroke-width="1.2"/>
+  `;
+
+  // Right-hand Swiss callout panel (longitudinal ECM mantle / AM colonization summary)
+  let mantleFibers = '';
+  for (let i = 0; i < 18; i++) {
+    const y = 96 + i * 7.5;
+    const j1 = (seeded(i + 1) - 0.5) * 14;
+    const j2 = (seeded(i + 41) - 0.5) * 14;
+    mantleFibers += `
+      <path d="M448 ${y.toFixed(1)} C485 ${(y + j1).toFixed(1)}, 525 ${(y + j2).toFixed(1)}, 572 ${y.toFixed(1)}"
+        fill="none" stroke="${mode === 'ecm' ? '#9A5B2B' : '#4F7D4A'}"
+        stroke-width="${mode === 'ecm' ? 2.1 : 1.3}" stroke-opacity="${mode === 'ecm' ? 0.85 : 0.45}"/>
+    `;
+  }
+
+  const panel = `
+    <text x="448" y="42" font-size="11" font-weight="700" letter-spacing="0.08em" fill="#1F4E3D">
+      ${mode === 'am' ? 'AM INTERFACE' : 'ECM INTERFACE'}
+    </text>
+    <text x="448" y="62" font-size="10.5" fill="#4B5D52">
+      ${mode === 'am' ? 'Intracellular arbuscules' : 'Woven mantle & Hartig net'}
+    </text>
+    <rect x="448" y="84" width="124" height="148" rx="4" fill="#F5F9F4" stroke="#C9D9C7"/>
+    ${mantleFibers}
+    <text x="448" y="256" font-size="10" fill="#2B6CB0" font-weight="600">
+      ${mode === 'am' ? 'P / C exchange in cortex' : 'Ap Plastic sheath (no entry)'}
+    </text>
+    <text x="448" y="274" font-size="10" fill="#4B5D52">
+      ${mode === 'am' ? 'Spores + vesicles active' : 'Longitudinal root mantle'}
+    </text>
+  `;
+
+  svg += `
+    <g clip-path="url(#rootClip)">
+      <circle cx="${CX}" cy="${CY}" r="114" fill="#EEF6EA" stroke="#4F7D4A" stroke-width="2"/>
+      ${cellsMarkup}
+      ${symbiontMarkup}
+      ${stele}
+    </g>
+    ${safeOutline(hyphaePaths)}
+    ${accents}
+    ${panel}
+  `;
+
+  host.setAttribute('viewBox', '0 0 600 340');
+  host.innerHTML = svg;
+
+  const caption = document.querySelector('#rt');
+  if (caption) {
+    caption.textContent = mode === 'am'
+      ? 'AM: extraradical hyphae and spores feed cortical cells with branched arbuscules and vesicles.'
+      : 'ECM: a multi-strand fungal mantle wraps the root while the Hartig net weaves between cortical cells.';
+  }
+
+  document.querySelectorAll('[data-m]').forEach((button) => {
+    button.ariaPressed = button.dataset.m === mode;
+  });
 }
 
 function setupRootDiagram() {
-  $$('[data-m]').forEach(button => button.onclick = () => drawRoot(button.dataset.m));
+  document.querySelectorAll('[data-m]').forEach((button) => {
+    button.onclick = () => drawRoot(button.dataset.m);
+  });
   drawRoot('am');
 }
 
