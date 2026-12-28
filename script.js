@@ -182,7 +182,8 @@ const polygons = feature => feature.geometry.type === 'Polygon'
   ? [feature.geometry.coordinates]
   : feature.geometry.coordinates;
 
-// Real map shapes from bd_aez.geojson
+const geo = await fetch('assets/bd_aez.geojson')
+  .then(response => response.json());
 function mapZones(geo) {
   const points = geo.features.flatMap(f => polygons(f).flatMap(p => p[0]));
   const range = i => points.reduce(([lo, hi], p) =>
@@ -221,18 +222,8 @@ function numberLabel(number) {
   return sprite;
 }
 
-// Numbered grid, used until the map file is added
-function gridZones(group) {
-  return ZONES.map(([n], i) => {
-    const geometry = new THREE.BoxGeometry(0.85, 1, 0.85);
-    geometry.translate(0, 0.5, 0);
-    const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial());
-    mesh.position.set((i % 6 - 2.5) * 1.2, 0, (Math.floor(i / 6) - 2) * 1.2);
-    const label = numberLabel(n);
-    label.position.set(mesh.position.x, 0.1, mesh.position.z);
-    group.add(label);
-    mesh.userData = { zone: n, label };
-    return mesh;
+// the map file has been added
+function mapZones(geo).forEach(mesh => group.add(mesh));
   });
 }
 
