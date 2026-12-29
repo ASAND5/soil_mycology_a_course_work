@@ -1,5 +1,5 @@
 /* ========== 1. Settings ========== */
-const YT_ID = 'https://youtu.be/fjWBEOILA0I'; // paste your YouTube video ID here
+const YT_ID = 'fjWBEOILA0I'; // video ID only
 
 /* ========== 2. Data: Table 2, as [zone, Low, Very Low] ========== */
 const ZONES = [
@@ -118,125 +118,6 @@ function setupTables() {
   };
 }
 
-/* ========== 7. AM / ECM root diagram (fixed) ========== */
-function drawRoot(mode = 'am') {
-  const host = document.querySelector('#root');
-  if (!host) return;
-
-  const isSvg = host.tagName.toLowerCase() === 'svg';
-  const CX = 200;
-  const CY = 155;
-  const TAU = Math.PI * 2;
-
-  const pt = (r, a, cx = CX, cy = CY) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
-
-  const branch = (x, y, ang, len, depth) => {
-    if (depth > 3 || len < 3) return '';
-    const [nx, ny] = [x + len * Math.cos(ang), y + len * Math.sin(ang)];
-    const sw = Math.max(0.9, 2.3 - depth * 0.45);
-    return (
-      `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#2B6CB0" stroke-width="${sw}" stroke-linecap="round"/>` +
-      branch(nx, ny, ang - 0.55, len * 0.66, depth + 1) +
-      branch(nx, ny, ang + 0.55, len * 0.66, depth + 1)
-    );
-  };
-
-  let outerHyphae = '';
-  let amFeatures = '';
-  for (let k = 0; k < 14; k++) {
-    const a = ((k + 0.5) / 14) * TAU;
-    const [x0, y0] = pt(114, a);
-    const [xm, ym] = pt(134, a + 0.12);
-    const [x1, y1] = pt(mode === 'am' ? 152 : 136, a - 0.08);
-    outerHyphae += `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} Q${xm.toFixed(1)} ${ym.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="#1E3A2F" stroke-width="1.6" stroke-linecap="round"/>`;
-
-    if (mode === 'am' && k % 2 === 0) {
-      const ca = (k / 14) * TAU;
-      const [hx, hy] = pt(114, ca);
-      const [cx, cy] = pt(86, ca);
-      amFeatures += `<path d="M${hx.toFixed(1)} ${hy.toFixed(1)} L${cx.toFixed(1)} ${cy.toFixed(1)}" stroke="#2B6CB0" stroke-width="2" stroke-linecap="round"/>`;
-      amFeatures += branch(cx, cy, ca + Math.PI, 11, 1);
-      if (k % 4 === 0) {
-        const [vx, vy] = pt(54, ca + 0.25);
-        amFeatures += `<ellipse cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" rx="5.5" ry="3.6" fill="#E39B38" stroke="#1E3A2F" stroke-width="1.1"/>`;
-      }
-    }
-  }
-
-  let cells = '';
-  const outerCells = [];
-  for (const [radius, count, rCell, fill] of [
-    [88, 14, 16.5, '#D5E8C2'],
-    [53, 9, 15, '#B8D6A4'],
-  ]) {
-    for (let k = 0; k < count; k++) {
-      const a = (k / count) * TAU;
-      const [x, y] = pt(radius, a);
-      if (radius === 88) outerCells.push({ x, y, a });
-      cells += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rCell}" fill="${fill}" stroke="#3F6E43" stroke-width="1.7"/>`;
-    }
-  }
-
-  let ecmFeatures = '';
-  if (mode === 'ecm') {
-    let hartig = '';
-    for (let i = 0; i < outerCells.length; i++) {
-      const c1 = outerCells[i];
-      const c2 = outerCells[(i + 1) % outerCells.length];
-      const midA = (c1.a + c2.a) / 2 + (i === outerCells.length - 1 ? Math.PI : 0);
-      const [rx, ry] = pt(112, midA);
-      const [ix, iy] = pt(69, midA);
-      hartig += `M${rx.toFixed(1)} ${ry.toFixed(1)}L${ix.toFixed(1)} ${iy.toFixed(1)}M${((c1.x + c2.x) / 2).toFixed(1)} ${((c1.y + c2.y) / 2).toFixed(1)}L${ix.toFixed(1)} ${iy.toFixed(1)}`;
-    }
-    ecmFeatures = `
-      <path d="${hartig}" fill="none" stroke="#9A5B2B" stroke-width="2.2" stroke-linecap="round"/>
-      <circle cx="${CX}" cy="${CY}" r="115" fill="none" stroke="#9A5B2B" stroke-width="9" stroke-dasharray="10 4" opacity="0.88"/>
-      <circle cx="${CX}" cy="${CY}" r="107" fill="none" stroke="#6E3E1C" stroke-width="3" opacity="0.75"/>
-    `;
-  }
-
-  const inner = `
-    <defs>
-      <radialGradient id="rootHalo" cx="50%" cy="50%" r="55%">
-        <stop offset="0%" stop-color="#DCEFD9"/>
-        <stop offset="100%" stop-color="#EEF6EA" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <circle cx="${CX}" cy="${CY}" r="154" fill="url(#rootHalo)"/>
-    ${outerHyphae}
-    <circle cx="${CX}" cy="${CY}" r="114" fill="#EEF6EA" stroke="#4F7D4A" stroke-width="2"/>
-    ${cells}
-    ${mode === 'am' ? amFeatures : ecmFeatures}
-    <circle cx="${CX}" cy="${CY}" r="27" fill="#FFFFFF" stroke="#234734" stroke-width="2"/>
-    <text x="415" y="65" font-size="12" font-weight="700" fill="#1F4E3D">${mode === 'am' ? 'AM (Endo)' : 'ECM (Ecto)'}</text>
-    <text x="415" y="90" font-size="11" fill="#3B4D42">${mode === 'am' ? '• Arbuscules inside cells' : '• Mantle wraps root'}</text>
-    <text x="415" y="112" font-size="11" fill="#3B4D42">${mode === 'am' ? '• Vesicles for storage' : '• Hartig net stays outside'}</text>
-    <text x="415" y="134" font-size="11" fill="#3B4D42">${mode === 'am' ? '• Wide exudate halo' : '• Apoplastic barrier'}</text>
-  `;
-
-  host.innerHTML = isSvg
-    ? inner
-    : `<svg viewBox="0 0 600 315" width="100%" style="max-width:600px;display:block" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
-
-  const rt = document.querySelector('#rt');
-  if (rt) {
-    rt.textContent = mode === 'am'
-      ? 'AM: hyphae enter cortical cells and branch into tree-like arbuscules with vesicles.'
-      : 'ECM: a thick mantle wraps the root and the Hartig net grows between the cells.';
-  }
-
-  document.querySelectorAll('[data-m]').forEach((b) => {
-    b.ariaPressed = b.dataset.m === mode;
-  });
-}
-
-function setupRootDiagram() {
-  document.querySelectorAll('[data-m]').forEach((b) => {
-    b.onclick = () => drawRoot(b.dataset.m);
-  });
-  drawRoot('am');
-}
-
 /* ========== 8. Side hyphae ========== */
 function drawHyphae() {
   const main = $('main');
@@ -257,8 +138,6 @@ const polygons = feature => feature.geometry.type === 'Polygon'
   ? [feature.geometry.coordinates]
   : feature.geometry.coordinates;
 
-const geo = await fetch('assets/bd_aez.geojson')
-  .then(response => response.json());
 function mapZones(geo) {
   const points = geo.features.flatMap(f => polygons(f).flatMap(p => p[0]));
   const range = i => points.reduce(([lo, hi], p) =>
@@ -295,11 +174,6 @@ function numberLabel(number) {
     map: new THREE.CanvasTexture(canvas), depthTest: false }));
   sprite.scale.set(0.6, 0.6, 1);
   return sprite;
-}
-
-// the map file has been added
-function mapZones(geo).forEach(mesh => group.add(mesh));
-  });
 }
 
 // Set each bar's target height and colour, then let it rise
@@ -412,7 +286,7 @@ function setup3D() {
   const names = new Set(ZONES.flatMap(([, low, veryLow]) => [...low, ...veryLow]));
   names.forEach(name => $('#nut').add(new Option(name)));
 
-  fetch('bd_aez.geojson')
+  fetch('assets/bd_aez.geojson')
     .then(response => response.ok ? response.json() : null)
     .catch(() => null)
     .then(geo => {
