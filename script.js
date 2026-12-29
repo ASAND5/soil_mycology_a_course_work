@@ -302,6 +302,5 @@ function setup3D() {
 setupVideo();
 setupNavigation();
 setupTables();
-setupRootDiagram();
 new ResizeObserver(drawHyphae).observe($('main'));
 setup3D();
