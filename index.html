@@ -12,19 +12,19 @@
     margin:0;font:18px/1.7 'Source Sans 3',sans-serif;color:#2B211C;background:#fff
   }
 h1,h2,h3{font-family:Fraunces,serif;line-height:1.15;margin:0}
-  header{background:#5C3D2E;color:#fff;text-align:center;padding:56px 20px}
+header{background:#5C3D2E;color:#fff;text-align:center;padding:56px 20px}
 h1{font-size:clamp(48px,9vw,85px)}
-  header .s{font-size:clamp(20px,3vw,30px);max-width:900px;margin:8px auto 28px}
-  header p{margin:6px}
+header .s{font-size:clamp(20px,3vw,30px);max-width:900px;margin:8px auto 28px}
+header p{margin:6px}
 #logo{margin:18px auto 0;display:flex;justify-content:center}
 #logo img{height:130px;width:auto}
 .page{display:grid;grid-template-columns:270px minmax(0,1fr)}
-  nav{position:sticky;top:0;height:100vh;overflow:auto;padding:16px;background:#fff;border-right:1px solid #ddd;font-size:15px;line-height:1.35;z-index:3}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:16px;background:#fff;border-right:1px solid #ddd;font-size:15px;line-height:1.35;z-index:3}
 nav a{display:block;color:#5C3D2E;padding:6px 0;text-decoration:none}
-  nav a.n{padding-left:16px}
-  #menu{display:none}
+nav a.n{padding-left:16px}
+#menu{display:none}
 main{position:relative;isolation:isolate}
-  #hy{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#hy{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .sec{padding:34px max(44px,6%)}
 .white{background:#fff}
 .green{background:#EEF6EA}
@@ -34,6 +34,7 @@ main{position:relative;isolation:isolate}
 summary{cursor:pointer;list-style:none;border-bottom:1px solid #5C3D2E66;padding:8px 0}
 summary h2,summary h3{display:inline}
 summary:before{content:'▸ '}[open]>summary:before{content:'▾ '}
+.pic img{display:block;width:100%;max-width:900px;height:auto;background:#fff;border:1px solid #c9b8aa}
 .w>p{max-width:75ch}.sub{margin:22px 0}figure{margin:28px 0}figcaption{font-weight:700}.sc{overflow:auto}
 table{border-collapse:collapse;width:100%;background:#fff;font-size:16px}th,td{border:1px solid #c9b8aa;padding:7px 10px;text-align:left}th{background:#5C3D2E;color:#fff}th button{all:unset;cursor:pointer;width:100%}th button:after{content:' ↕'}th button:focus-visible{outline:2px solid #fff}tfoot{font-weight:700}
 #t2 td:nth-child(2){background:#ffb259}#t2 td:nth-child(3){background:#b3261e;color:#fff}
@@ -104,17 +105,9 @@ h1, h2, h3, header .s {
 <main>
   <svg id="hy" aria-hidden="true"></svg>
   <section id="video">
-    <h2>Video presentation</h2><div id="yt">
-      <div id="yt">
-  <iframe
-    src="https://youtu.be/fjWBEOILA0I"
-    title="Soil Mycology: A Course Work Research Presentation"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-    allowfullscreen>
-  </iframe>
-</div>
-    </div>
-  </section>
+  <h2>Video presentation</h2>
+  <div id="yt"><span style="display:grid;place-items:center">Video coming soon</span></div>
+</section>
   <details open class="sec white" id="s1">
     <summary><h2>1. Introduction</h2></summary>
     <div class="w">
@@ -404,18 +397,11 @@ h1, h2, h3, header .s {
       <p>The soils that have AMF is well supplied by nutrients even in nutrient deficient condition. Additionally, the soil 
         structure improves in its presence. So, it is a better solution to the nutrient deficiencies and overall fertility of 
         the soils of Bangladesh.</p>
-      <figure class="dg"><figcaption>Rhizosphere and mycorrhizosphere</figcaption>
-        <svg viewBox="0 0 600 260" role="img" aria-label="Fungal hyphae enlarge the soil zone reached by two plants">
-          <rect width="600" height="260" rx="8" fill="#5C3D2E"/><path d="M0 60H600" stroke="#cfe3c6" stroke-width="3"/>
-          <g class="zone"><ellipse cx="300" cy="150" rx="270" ry="90" fill="#fff" opacity=".12"/></g>
-          <g fill="#cfe3c6" opacity=".25"><ellipse cx="190" cy="105" rx="55" ry="48"/><ellipse cx="410" cy="105" rx="55" ry="48"/></g>
-          <g stroke="#9fce8f" stroke-width="6" fill="none"><path d="M190 60V20m0 18l-25-18m25 12l25-18M410 60V20m0 18l-25-18m25 12l25-18"/></g>
-          <g stroke="#e8c9a0" stroke-width="4" fill="none"><path d="M190 60v80m0-55l-30 30m30-5l32 32M410 60v80m0-55l-32 30m32-5l30 32"/></g>
-          <g class="grow" stroke="#fff" stroke-width="2" fill="none"><path pathLength="1" d="M160 115C110 130 90 190 40 170M110 150l-40 45M222 142C270 200 330 110 378 145M300 162l-10 55M440 142c50 60 80-10 122 25M490 165l20 45M190 140c-5 50 30 55 20 90"/></g>
-          <g fill="#fff" font-size="14"><text x="10" y="50">Rhizosphere: shaded near roots</text>
-            <text x="300" y="248" text-anchor="middle">Mycorrhizosphere: the wider zone, shared between plants</text></g></svg>
-        <p class="src">Original schematic, after concepts in Piliarová et al., 2019 and Boyno &amp; Demir, 2022.</p></figure></div></details>
-    <details open class="sub" id="s6-3"><summary><h3>6.3. Ectomycorrhizal Fungi (ECM)</h3></summary><div class="w">
+        <figure class="pic"><figcaption>Root reach without and with mycorrhizal fungi</figcaption>    
+          <!-- IMAGE 1 LINK -->
+          <img src="assets/Figure 4. Comparison between rhizosphere area covered by plant roots and mycorrhizosphere by root & AM.jpg" alt="Soil reached by roots alone and by mycorrhizal roots" loading="lazy">
+        </figure></div></details>
+      <details open class="sub" id="s6-3"><summary><h3>6.3. Ectomycorrhizal Fungi (ECM)</h3></summary><div class="w">
       <p>Ectomycorrhizal fungi (ECM) usually colonizes perennial plant roots. There can be up to 100 species of ECM present in one forest
         stand, this is the amount of diversity observed in forest soil for containing more perennial trees than herbs or shrubs (Pritsch
         &amp; Garbaye, 2011).</p>
@@ -423,10 +409,12 @@ h1, h2, h3, header .s {
         into the soil. It has three layers: one is the hartig net that grows between the root cells of perennial plants, another is, the
         thick mantle sheaths on the surface of plant root, and the last one is the hyphae that spreads around into the soil (Smith &amp;
         Read, 2008).</p>
-      <figure class="dg"><figcaption>Where the fungus lives in the root</figcaption>
-        <div class="ctl"><button data-m="am" aria-pressed="true">AM</button><button data-m="ecm" aria-pressed="false">ECM</button></div>
-        <svg id="root" viewBox="0 0 400 300" role="img" aria-label="Root cross-section comparing AM and ECM"></svg>
-        <p id="rt"></p></figure></div></details>
+      <figure class="pic"><figcaption>Internal structures of AM and ECM</figcaption>
+        <img src="assets/AM_EcM.jpeg" alt="Comparison of AM and ECM root colonization" loading="lazy">
+      </figure>
+      <figure class="pic"><figcaption>Ectomycorrhizal mantle and Hartig net</figcaption>
+        <img src="assets/EcM_Mantle.jpeg" alt="ECM root cross-section and nutrient exchange" loading="lazy">
+      </figure></div></details>
     <details open class="sub" id="s6-4">
       <summary><h3>6.4. Beneficial Mechanisms of ECM</h3></summary><div class="w">
       <p>Ectomycorrhizal fungi ECM have some biotrophic-saprophytic continuum in the mycorrhizosphere. In root zone, saprophytes were
@@ -450,7 +438,11 @@ h1, h2, h3, header .s {
         phosphatase (Read &amp; Perez-Moreno, 2003).</p>
       <p>The ECM has a significant role in sequestering carbon (C) in soil. In forest soils the extrametrical mycelium (EMM) can
         grow up to hundred kg per hectares per year, which itself holds a huge amount of carbon (C). And during the turnover and
-        post-turnover phase, the soil holds both dead EMM-C and alive EMM-C (Ekblad et al., 2013).</p></div></details></div></details>
+        post-turnover phase, the soil holds both dead EMM-C and alive EMM-C (Ekblad et al., 2013).</p>
+      <figure class="pic"><figcaption>Nutrient mobilization in tree roots</figcaption>
+        <img src="assets/Gemini_Generated_Image_725acd285abb5a67.jpeg" alt="Enzymatic breakdown and mineral weathering at tree root tips" loading="lazy">
+      </figure>
+      </div></details></div></details>
   <details open class="sec rich" id="s7">
     <summary><h2>7. AMF and ECM: Addressing Nutrient Deficiencies and Enhancing Soil Fertility in Bangladesh</h2></summary><div class="w">
     <p>The discussion so far has shown two types of fungi, arbuscular mycorrhizal fungi (AMF) and ectomycorrhizal fungi (ECM),
