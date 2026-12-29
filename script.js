@@ -262,8 +262,8 @@ function build3D(geo) {
   new ResizeObserver(() => {
     const width = box.clientWidth;
     if (!width) return;
-    renderer.setSize(width, 440);
-    camera.aspect = width / 440;
+    renderer.setSize(width, 550);
+    camera.aspect = width / 550;
     camera.zoom = Math.min(1, camera.aspect);
     camera.updateProjectionMatrix();
   }).observe(box);
@@ -272,7 +272,7 @@ function build3D(geo) {
     bars.forEach(bar => {
       const u = bar.userData;
       u.height += (u.target - u.height) * 0.08;
-      const shown = u.height * 0.1; // 0.1 = 90% shorter
+      const shown = u.height * 0.15; // 0.1 = 90% shorter
         bar.scale.y = Math.max(shown, 0.01);
         if (u.label) u.label.position.y = shown + 0.35;
     });
@@ -311,6 +311,13 @@ function gridZones(group) {
     return mesh;
   });
 }
+
+/* AM / ECM image switch */
+$$('[data-img]').forEach(button => button.onclick = () => {
+  $('#rootImg').src = button.dataset.img;
+  $('#rootImg').alt = `${button.textContent} root colonization`;
+  $$('[data-img]').forEach(b => b.ariaPressed = b === button);
+});
 
 /* ========== 10. Start ========== */
 setupVideo();
