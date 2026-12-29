@@ -34,7 +34,6 @@ const ZONES = [
   [29, 'P K S Zn B Mo Cu Ca', 'N P'],
   [30, 'P K S Ca Mg Zn B Mo', 'N']
 ].map(([n, low, veryLow]) => [n, low.split(' '), veryLow.split(' ')]);
-const UNVERIFIED = [5, 14];
 
 /* ========== 3. Helpers ========== */
 const $ = selector => document.querySelector(selector);
@@ -198,8 +197,7 @@ function raise(bars) {
 
 function showZone(n) {
   const [, low, veryLow] = ZONES[n - 1];
-  $('#card').innerHTML = `<b>AEZ ${n}</b><br>Very Low: ${veryLow.join(', ')}<br>Low: ${low.join(', ')}`
-    + (UNVERIFIED.includes(n) ? '<br>⚠ This entry needs verification.' : '');
+  $('#card').innerHTML = `<b>AEZ ${n}</b><br>Very Low: ${veryLow.join(', ')}<br>Low: ${low.join(', ')}`;
 }
 
 function filterZoneTable() {
@@ -274,8 +272,9 @@ function build3D(geo) {
     bars.forEach(bar => {
       const u = bar.userData;
       u.height += (u.target - u.height) * 0.08;
-      bar.scale.y = Math.max(u.height, 0.01);
-      if (u.label) u.label.position.y = u.height + 0.35;
+      const shown = u.height * 0.1; // 0.1 = 90% shorter
+        bar.scale.y = Math.max(shown, 0.01);
+        if (u.label) u.label.position.y = shown + 0.35;
     });
     renderer.render(scene, camera);
     requestAnimationFrame(animate);
