@@ -298,6 +298,21 @@ function setup3D() {
     });
 }
 
+// Numbered grid, used when the map file doesn't load
+function gridZones(group) {
+  return ZONES.map(([n], i) => {
+    const geometry = new THREE.BoxGeometry(0.85, 1, 0.85);
+    geometry.translate(0, 0.5, 0);
+    const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial());
+    mesh.position.set((i % 6 - 2.5) * 1.2, 0, (Math.floor(i / 6) - 2) * 1.2);
+    const label = numberLabel(n);
+    label.position.set(mesh.position.x, 0.1, mesh.position.z);
+    group.add(label);
+    mesh.userData = { zone: n, label };
+    return mesh;
+  });
+}
+
 /* ========== 10. Start ========== */
 setupVideo();
 setupNavigation();
