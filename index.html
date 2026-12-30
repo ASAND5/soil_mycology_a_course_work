@@ -1,29 +1,20 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Soil Mycology</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Soil Mycology</title>
+<meta name="description" content="A review of how mycorrhizal fungi could improve soil fertility in Bangladesh.">
 <link href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;font:18px/1.7 'Source Sans 3',sans-serif;color:#2B211C;background:#fff
-  }
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:18px/1.7 'Source Sans 3',sans-serif;color:#2B211C;background:#fff}
 h1,h2,h3{font-family:Fraunces,serif;line-height:1.15;margin:0}
 header{background:#5C3D2E;color:#fff;text-align:center;padding:56px 20px}
 h1{font-size:clamp(48px,9vw,85px)}
 header .s{font-size:clamp(20px,3vw,30px);max-width:900px;margin:8px auto 28px}
 header p{margin:6px}
-header {background: linear-gradient(to bottom, #5C3D2E 68%, #fff 100%);}
 #logo{margin:18px auto 0;display:flex;justify-content:center}
 #logo img{height:130px;width:auto}
 .page{display:grid;grid-template-columns:270px minmax(0,1fr)}
 nav{position:sticky;top:0;height:100vh;overflow:auto;padding:16px;background:#fff;border-right:1px solid #ddd;font-size:15px;line-height:1.35;z-index:3}
 nav a{display:block;color:#5C3D2E;padding:6px 0;text-decoration:none}
-nav a.n{padding-left:16px}
-#menu{display:none}
+nav a.n{padding-left:16px}#menu{display:none}
 main{position:relative;isolation:isolate}
 #hy{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .sec{padding:34px max(44px,6%)}
@@ -35,52 +26,58 @@ main{position:relative;isolation:isolate}
 summary{cursor:pointer;list-style:none;border-bottom:1px solid #5C3D2E66;padding:8px 0}
 summary h2,summary h3{display:inline}
 summary::-webkit-details-marker{display:none}
-summary:before{
-  content:'';display:inline-block;width:22px;height:22px;margin-right:10px;vertical-align:middle;
-  background:#5C3D2E;transition:transform .2s;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 5l12 7-12 7z' stroke='black' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 5l12 7-12 7z' stroke='black' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
-}
+summary:before{content:'';display:inline-block;width:22px;height:22px;margin-right:10px;vertical-align:middle;background:#5C3D2E;transition:transform .2s;
+-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 5l12 7-12 7z' stroke='black' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 5l12 7-12 7z' stroke='black' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 [open]>summary:before{transform:rotate(90deg)}
 .pic img{display:block;width:100%;max-width:900px;height:auto;background:#fff;border:1px solid #c9b8aa}
-.w>p{max-width:75ch}.sub{margin:22px 0}figure{margin:28px 0}figcaption{font-weight:700}.sc{overflow:auto}
-table{border-collapse:collapse;width:100%;background:#fff;font-size:16px}th,td{border:1px solid #c9b8aa;padding:7px 10px;text-align:left}th{background:#5C3D2E;color:#fff}th button{all:unset;cursor:pointer;width:100%}th button:after{content:' ↕'}th button:focus-visible{outline:2px solid #fff}tfoot{font-weight:700}
-#t2 td:nth-child(2){background:#ffb259}#t2 td:nth-child(3){background:#b3261e;color:#fff}
-.src{font-size:14px;margin:6px 0}button,select,input{font:inherit;padding:5px 12px;border:1px solid #5C3D2E;border-radius:4px;background:#fff;color:#2B211C}[aria-pressed=true]{background:#5C3D2E;color:#fff}
-.dg svg{width:100%;max-width:700px;display:block}.map{background:#fff;padding:14px;border:1px solid #5C3D2E}#v3{height:550px;touch-action:pan-y;cursor:grab}.key i{display:inline-block;width:14px;height:14px;margin:0 6px 0 14px}
-.grow path{stroke-dasharray:1;animation:g 2.5s ease both}@keyframes g{from{stroke-dashoffset:1}}
-.zone{transform-origin:300px 150px;animation:z 2.5s ease both}@keyframes z{from{transform:scale(.3)}}
+.w>p{max-width:75ch}
+.sub{margin:22px 0}
+figure{margin:28px 0}
+figcaption{font-weight:700}
+.sc{overflow:auto}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:16px}
+th,td{border:1px solid #c9b8aa;padding:7px 10px;text-align:left}
+th{background:#5C3D2E;color:#fff}
+th button{all:unset;cursor:pointer;width:100%}
+th button:after{content:' ↕'}
+th button:focus-visible{outline:2px solid #fff}
+tfoot{font-weight:700}
+#t2 td:nth-child(2){background:#ffb259}
+#t2 td:nth-child(3){background:#b3261e;color:#fff}
+.src{font-size:14px;margin:6px 0}
+button,select,input{font:inherit;padding:5px 12px;border:1px solid #5C3D2E;border-radius:4px;background:#fff;color:#2B211C}
+[aria-pressed=true]{background:#5C3D2E;color:#fff}
+.dg svg{width:100%;max-width:700px;display:block}
+.map{background:#fff;padding:14px;border:1px solid #5C3D2E}
+#v3{height:550px;touch-action:pan-y;cursor:grab}
+.key i{display:inline-block;width:14px;height:14px;margin:0 6px 0 14px}
+.grow path{stroke-dasharray:1;animation:g 2.5s ease both}
+@keyframes g{from{stroke-dashoffset:1}}
+.zone{transform-origin:300px 150px;animation:z 2.5s ease both}
+@keyframes z{from{transform:scale(.3)}}
 #video{padding:34px 6%;text-align:center}
 #yt{aspect-ratio:16/9;max-width:820px;margin:16px auto;background:#3E2A20;color:#fff;display:grid;place-items:center;position:relative}
 #yt>*{width:100%;height:100%;border:0;object-fit:cover;grid-area:1/1}
 #yt button{background:none;border:0;color:#fff;font-size:64px;position:absolute}
 footer{background:#3E2A20;color:#fff;padding:24px;text-align:center}
-/* Fonts */
-body { font-family: Cambria, Caladea, Georgia, serif; }
-h1, h2, h3, header .s {
-  font-family: Aptos, 'Segoe UI', 'Source Sans 3', sans-serif;
-  font-weight: 700;
-}
-
-/* Collapse / expand button */
-#tog {
-  font-size: 17px;
-  padding: 10px 22px;
-  border-radius: 24px;
-  cursor: pointer;
-}
+header {background: linear-gradient(to bottom, #5C3D2E 66%, #fff 100%);}
+body{font-family:Cambria,Caladea,Georgia,serif}
+h1,h2,h3,header .s{font-family:Aptos,'Segoe UI','Source Sans 3',sans-serif;font-weight:700}
+#tog{font-size:17px;padding:10px 22px;border-radius:24px;cursor:pointer}
+.top{position:fixed;right:28px;bottom:20px;z-index:4;background:#5C3D2E;color:#fff;padding:8px 14px;border-radius:24px;text-decoration:none}
 @media(max-width:800px){.page{display:block}
-  nav{height:auto;max-height:70vh;padding:8px 14px}
-  nav .l{display:none}
-  nav.on .l{display:block}
-  #menu{display:inline-block}
-  .sec{padding:26px 26px}}
+nav{height:auto;max-height:70vh;padding:8px 14px}
+nav .l{display:none}
+nav.on .l{display:block}
+#menu{display:inline-block}
+.sec{padding:26px 26px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
-</style>
-  </head>
-<body>
+</style></head><body>
+  
 <header><h1>Soil Mycology</h1>
-  <p class="s">Leveraging Fungal Mechanisms to Address Nutrient Deficiencies and Enhance Soil Fertility in Bangladesh</p>
+<p class="s">Leveraging Fungal Mechanisms to Address Nutrient Deficiencies and Enhance Soil Fertility in Bangladesh</p>
+<meta name="description" content="A review of how mycorrhizal fungi could improve fertility in Bangladesh Soils.">
 <p>Author: <b><a href="https://scholar.google.com/citations?user=Wed5szQAAAAJ&hl=en" style="color: inherit; text-decoration: none;">Md Abrar Hasin Parash</a></b></p>
 <p>Supervisor: <b><a href="https://www.du.ac.bd/body/faculty_details/SSC/60170%20%7C%7C%20" style="color: inherit; text-decoration: none;">Saif Shahrukh</a></b>, Lecturer</p>
 <p><a href="https://www.du.ac.bd/body/SSC" style="color: inherit; text-decoration: none;">Department of Soil, Water and Environment</a></p>
@@ -420,12 +417,9 @@ h1, h2, h3, header .s {
         Read, 2008).</p>
       <figure class="pic">
   <figcaption>Where the fungus lives in the root</figcaption>
-  <p>
-    <button data-img="assets/AM.jpeg" aria-pressed="true">AM</button>
-    <button data-img="assets/EcM_Mantle.jpeg" aria-pressed="false">ECM</button>
-  </p>
-  <img id="rootImg" src="assets/AM.jpeg" alt="AM root colonization">
-</figure></div></details>
+    <p><button data-img="assets/AM.jpeg" aria-pressed="true">AM</button>
+      <button data-img="assets/EcM_Mantle.jpeg" aria-pressed="false">ECM</button></p>
+  </div></details>
     <details open class="sub" id="s6-4">
       <summary><h3>6.4. Beneficial Mechanisms of ECM</h3></summary><div class="w">
       <p>Ectomycorrhizal fungi ECM have some biotrophic-saprophytic continuum in the mycorrhizosphere. In root zone, saprophytes were
@@ -673,6 +667,7 @@ h1, h2, h3, header .s {
 <footer>Soil Mycology, a course work research</br>
   Developed by: <a href="https://asand5.github.io/Portfolio/" style="color: inherit; text-decoration: none;">Md Abrar Hasin Parash</a>
 </footer>
+  <a class="top" href="#">↑ Top</a>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
 </script>
 <script src="script.js">
