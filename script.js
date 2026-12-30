@@ -227,10 +227,24 @@ function build3D(geo) {
     ? 'Height shows nutrient status; see the key.'
     : 'Schematic grid of zones 1–30, not geographic. Add bd_aez.geojson to see the real map.';
 
-  // Controls
-  $('#nut').onchange = () => { raise(bars); filterZoneTable(); };
-  $('#all').onclick = () => raise(bars);
-  raise(bars);
+    // Controls
+  const update = () => {
+    const n = Number($('#zone').value);
+    raise(bars);
+    if (!n) {
+      $('#card').textContent = 'Tap a bar to see its zone. Drag to rotate.';
+      return;
+    }
+    bars.filter(b => b.userData.zone !== n).forEach(b => {
+      b.userData.target = 0.15;
+      b.material.color.set(COLOURS.none);
+    });
+    showZone(n);
+  };
+  $('#zone').onchange = update;
+  $('#nut').onchange = () => { update(); filterZoneTable(); };
+  $('#all').onclick = () => { $('#zone').value = ''; update(); };
+  update();
 
   // Drag to rotate, click to pick a zone
   const canvas = renderer.domElement;
@@ -254,9 +268,8 @@ function build3D(geo) {
     }, camera);
     const hit = ray.intersectObjects(bars)[0];
     if (!hit) return;
-    const n = hit.object.userData.zone;
-    raise(bars.filter(b => b.userData.zone === n));
-    showZone(n);
+    $('#zone').value = hit.object.userData.zone;
+    update();
   };
 
   new ResizeObserver(() => {
@@ -285,6 +298,7 @@ function setup3D() {
   const names = new Set(ZONES.flatMap(([, low, veryLow]) => [...low, ...veryLow]));
   names.forEach(name => $('#nut').add(new Option(name)));
 
+  ZONES.forEach(([n]) => $('#zone').add(new Option(`AEZ ${n}`, n)));
   fetch('assets/bd_aez.geojson')
     .then(response => response.ok ? response.json() : null)
     .catch(() => null)
@@ -315,7 +329,8 @@ function gridZones(group) {
 /* AM / ECM image switch */
 $$('[data-img]').forEach(button => button.onclick = () => {
   $('#rootImg').src = button.dataset.img;
-  $('#rootImg').alt = `${button.textContent} root colonization`;
+  $('#rootImg').alt = button.dataset.cap;
+  $('#rootCap').textContent = button.dataset.cap;
   $$('[data-img]').forEach(b => b.ariaPressed = b === button);
 });
 
